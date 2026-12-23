@@ -7,10 +7,10 @@
 在 Aidoku 的「设置 → 图源列表」添加以下地址。
 
 ```text
-https://decmoe47.github.io/aidoku-komiic/index.min.json
+https://raw.githubusercontent.com/Decmoe47/aidoku-komiic/gh-pages/index.min.json
 ```
 
-[在 Aidoku 中添加图源列表](https://aidoku.app/add-source-list/?url=https%3A%2F%2Fdecmoe47.github.io%2Faidoku-komiic%2Findex.min.json) · [下载 v4 安装包](https://decmoe47.github.io/aidoku-komiic/sources/zh.komiic-v4.aix)
+[订阅文件及安装包所在分支](https://github.com/Decmoe47/aidoku-komiic/tree/gh-pages) · [备用订阅地址](https://decmoe47.github.io/aidoku-komiic/index.min.json) · [下载 v4 安装包](https://decmoe47.github.io/aidoku-komiic/sources/zh.komiic-v4.aix)
 
 v4 延用 `zh.komiic` 和原始漫画、章节 ID。从 suiyuran 的 v3 更新时，请保留现有图源和书架数据，添加此列表后在 Aidoku 中检查更新。
 
@@ -18,7 +18,7 @@ v4 延用 `zh.komiic` 和原始漫画、章节 ID。从 suiyuran 的 v3 更新�
 
 ## 构建
 
-GitHub Actions 在 `main` 更新时编译 WASM，生成 `.aix` 和图源列表，再发布到 GitHub Pages。本地可以使用相同版本的 Aidoku CLI 构建。
+GitHub Actions 在 `main` 更新时编译 WASM，生成 `.aix` 和图源列表，再发布到 GitHub Pages 和仓库的 `gh-pages` 分支。本地可以使用相同版本的 Aidoku CLI 构建。
 
 ```sh
 rustup target add wasm32-unknown-unknown

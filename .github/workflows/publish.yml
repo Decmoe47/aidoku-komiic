@@ -13,7 +13,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     permissions:
-      contents: read
+      contents: write
     steps:
       - uses: actions/checkout@v6
       - uses: dtolnay/rust-toolchain@stable
@@ -30,6 +30,13 @@ jobs:
           aidoku package
           aidoku verify package.aix
           aidoku build package.aix --output public --name "Komiic 漫画"
+      - name: Publish subscription files to the repository
+        if: github.ref == 'refs/heads/main'
+        uses: JamesIves/github-pages-deploy-action@v4.7.2
+        with:
+          branch: gh-pages
+          folder: public
+          single-commit: true
       - uses: actions/upload-pages-artifact@v4
         with:
           path: public
