@@ -1,0 +1,50 @@
+name: Build and publish Komiic
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: komiic-pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: '1.99.0'
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+        with:
+          cache-bin: true
+      - name: Install Aidoku CLI
+        run: cargo install --locked --git https://github.com/Aidoku/aidoku-rs.git --rev ae6485e3c14ecd1fd5497d170eae884c68d04a87 aidoku-cli
+      - name: Build package and source list
+        run: |
+          aidoku package
+          aidoku verify package.aix
+          aidoku build package.aix --output public --name "Komiic 漫画"
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: public
+
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy source list
+        id: deployment
+        uses: actions/deploy-pages@v4
