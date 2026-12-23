@@ -49,7 +49,6 @@ checksum = "1fd0f2584146f6f2ef48085050886acf353beff7305ebd1ae69500e27c67f64b"
 [[package]]
 name = "cobs"
 version = "0.3.0"
-source = "git+https://github.com/Aidoku/aidoku-rs.git?rev=ae6485e3c14ecd1fd5497d170eae884c68d04a87#ae6485e3c14ecd1fd5497d170eae884c68d04a87"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "0fa961b519f0b462e3a3b4a34b64d119eeaca1d59af726fe450bbba07a9fc0a1"
 dependencies = [
