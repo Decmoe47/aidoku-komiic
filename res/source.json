@@ -2,7 +2,7 @@
   "info": {
     "id": "zh.komiic",
     "name": "Komiic漫画",
-    "version": 4,
+    "version": 5,
     "urls": ["https://komiic.cc", "https://komiic.com"],
     "contentRating": 0,
     "languages": ["zh"],
@@ -10,7 +10,7 @@
   },
   "listings": [
     { "id": "recent_update", "name": "最近更新" },
-    { "id": "month_views", "name": "本月热门" },
-    { "id": "all_views", "name": "历史热门" }
+    { "id": "month_views", "name": "本月最热" },
+    { "id": "all_views", "name": "总排行" }
   ]
 }

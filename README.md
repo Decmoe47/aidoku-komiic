@@ -10,11 +10,13 @@
 https://raw.githubusercontent.com/Decmoe47/aidoku-komiic/gh-pages/index.min.json
 ```
 
-[订阅文件及安装包所在分支](https://github.com/Decmoe47/aidoku-komiic/tree/gh-pages) · [备用订阅地址](https://decmoe47.github.io/aidoku-komiic/index.min.json) · [下载 v4 安装包](https://decmoe47.github.io/aidoku-komiic/sources/zh.komiic-v4.aix)
+[订阅文件及安装包所在分支](https://github.com/Decmoe47/aidoku-komiic/tree/gh-pages) · [备用订阅地址](https://decmoe47.github.io/aidoku-komiic/index.min.json) · [下载 v5 安装包](https://decmoe47.github.io/aidoku-komiic/sources/zh.komiic-v5.aix)
 
-v4 延用 `zh.komiic` 和原始漫画、章节 ID。从 suiyuran 的 v3 更新时，请保留现有图源和书架数据，添加此列表后在 Aidoku 中检查更新。
+v5 延用 `zh.komiic` 和原始漫画、章节 ID。从 v3 或 v4 更新时，请保留现有图源和书架数据，添加此列表后在 Aidoku 中检查更新。
 
 在 Komiic 图源设置里可以切换 `komiic.cc`（默认）和 `komiic.com`，也可以使用 Komiic 邮箱和密码登录或登出。已有 Cookie 设置无需迁移。站点网页仍由 Aidoku 的内嵌浏览器打开，浏览器使用它自己的网站会话。
+
+首页沿用社区版的本月最热、总排行和最近更新布局。章节日期优先显示 Komiic 的更新时间，其次使用创建时间。
 
 ## 构建
 

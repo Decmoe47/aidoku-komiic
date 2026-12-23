@@ -1,6 +1,7 @@
 use aidoku::{
     Chapter, ContentRating, Manga, MangaPageResult, MangaStatus, Page, PageContent, Result, Viewer,
     alloc::{String, Vec},
+    imports::std::parse_date,
     prelude::*,
 };
 use serde_json::Value;
@@ -72,6 +73,13 @@ pub fn chapters(manga_id: &str, value: &Value) -> Result<Vec<Chapter>> {
             title: Some(String::from(serial)),
             chapter_number: (!is_book).then_some(number),
             volume_number: is_book.then_some(number),
+            date_uploaded: ["dateUpdated", "dateCreated"]
+                .into_iter()
+                .find_map(|field| {
+                    let date = entry[field].as_str()?;
+                    parse_date(date, "yyyy-MM-dd'T'HH:mm:ssXXXXX")
+                        .or_else(|| parse_date(date, "yyyy-MM-dd'T'HH:mm:ss.SSSXXXXX"))
+                }),
             scanlators: Some(aidoku::alloc::vec![String::from(kind)]),
             url: Some(helper::chapter_url(manga_id, id)),
             ..Default::default()

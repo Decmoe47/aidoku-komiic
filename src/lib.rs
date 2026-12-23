@@ -1,6 +1,7 @@
 #![no_std]
 
 mod helper;
+mod home;
 mod parser;
 mod settings;
 
@@ -87,7 +88,7 @@ impl Source for KomiicSource {
         if needs_chapters {
             let data = query(
                 "chapterByComicId",
-                "query chapterByComicId($comicId: ID!) { chaptersByComicId(comicId: $comicId) { id serial type } }",
+                "query chapterByComicId($comicId: ID!) { chaptersByComicId(comicId: $comicId) { id serial type dateUpdated dateCreated } }",
                 json!({ "comicId": manga.key }),
             )?;
             manga.chapters = Some(parser::chapters(&manga.key, &data["chaptersByComicId"])?);
@@ -107,20 +108,17 @@ impl Source for KomiicSource {
 
 impl ListingProvider for KomiicSource {
     fn get_manga_list(&self, listing: Listing, page: i32) -> Result<MangaPageResult> {
-        let (name, order, status) = match listing.id.as_str() {
-            "recent_update" => ("recentUpdate", "DATE_UPDATED", None),
-            "month_views" => ("hotComics", "MONTH_VIEWS", Some("")),
-            "all_views" => ("hotComics", "VIEWS", Some("")),
+        let (name, order, fields) = match listing.id.as_str() {
+            "recent_update" => ("recentUpdate", "DATE_UPDATED", "id title status imageUrl"),
+            "month_views" => ("hotComics", "MONTH_VIEWS", API_FIELDS),
+            "all_views" => ("hotComics", "VIEWS", API_FIELDS),
             _ => return self.get_search_manga_list(None, page, Vec::new()),
         };
-        let mut pagination = helper::pagination(page, order, status.unwrap_or_default(), true);
-        if status.is_none() {
-            pagination.as_object_mut().unwrap().remove("status");
-        }
+        let pagination = helper::pagination(page, order, "", true);
         let data = query(
             name,
             &format!(
-                "query {name}($pagination: Pagination!) {{ {name}(pagination: $pagination) {{ {API_FIELDS} }} }}"
+                "query {name}($pagination: Pagination!) {{ {name}(pagination: $pagination) {{ {fields} }} }}"
             ),
             json!({ "pagination": pagination }),
         )?;
@@ -149,6 +147,7 @@ impl BaseUrlProvider for KomiicSource {
 register_source!(
     KomiicSource,
     BaseUrlProvider,
+    Home,
     ListingProvider,
     ImageRequestProvider,
     BasicLoginHandler,
