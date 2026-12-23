@@ -12,11 +12,11 @@ https://raw.githubusercontent.com/Decmoe47/aidoku-komiic/gh-pages/index.min.json
 
 [订阅文件及安装包所在分支](https://github.com/Decmoe47/aidoku-komiic/tree/gh-pages) · [备用订阅地址](https://decmoe47.github.io/aidoku-komiic/index.min.json) · [下载 v5 安装包](https://decmoe47.github.io/aidoku-komiic/sources/zh.komiic-v5.aix)
 
-v5 延用 `zh.komiic` 和原始漫画、章节 ID。从 v3 或 v4 更新时，请保留现有图源和书架数据，添加此列表后在 Aidoku 中检查更新。
+基于 [Aidoku-Community/sources 的 Komiic 源](https://github.com/Aidoku-Community/sources/tree/e05c8c949c6adc7a13423f060d13aafd317ca0b1/sources/zh.komiic) 增改了以下几点：
 
-在 Komiic 图源设置里可以切换 `komiic.cc`（默认）和 `komiic.com`，也可以使用 Komiic 邮箱和密码登录或登出。已有 Cookie 设置无需迁移。站点网页仍由 Aidoku 的内嵌浏览器打开，浏览器使用它自己的网站会话。
-
-首页沿用社区版的本月最热、总排行和最近更新布局。章节日期优先显示 Komiic 的更新时间，其次使用创建时间。
+1. 增加了 `komiic.cc` 与 `komiic.com` 的源切换功能。
+2. 内嵌浏览器现在可以正常打开Komiic的网页。
+3. 章节现在会显示更新日期。
 
 ## 构建
 
@@ -29,8 +29,3 @@ aidoku package
 aidoku verify package.aix
 aidoku build package.aix --name "Komiic 漫画"
 ```
-
-## 来源
-
-- 漫画、章节和网页路径沿用 [suiyuran/aidoku-zh-sources 的 Komiic 源](https://github.com/suiyuran/aidoku-zh-sources/tree/76b9d762be73d3713de8e29e4c6242eee2e391da/src/rust/zh.komiic)，经授权发布。
-- 邮箱登录、Bearer Token 和登出逻辑取自 [Aidoku-Community/sources 的 Komiic 源](https://github.com/Aidoku-Community/sources/tree/e05c8c949c6adc7a13423f060d13aafd317ca0b1/sources/zh.komiic)。随附的 MIT 与 Apache-2.0 许可文本适用于取自 Aidoku-Community 的代码。
